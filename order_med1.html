@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <HEAD>
+      
+<style>
+header {
+  direction: ltr;
+  text-align: left;
+  margin: 0 0 10px 0;
+   background-color: #07444b;
+  color: white;
+}
+body {
+  background-color: #d5f9f4;
+  margin: 0;
+  padding: 15px;
+}            
+div.fixed {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+  background-color: #07444b;
+  color: white;
+}
+ nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+     font-size: 24px;
+      font-weight: bold;
+    }
+img {
+  width: 180px;
+  height: 100px;
+  margin-right: 20px;
+}    
+ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  background:#07444b;;
+  border: 1px solid gray;
+  padding: 10px;
+  height: 50px;
+  text-align: center;
+    direction: rtl;
+  text-align: right;
+}
+ h1 {
+      font-size: 55px;
+      color: #063136;
+      margin-bottom: 15px;
+    }
+button {
+  background-color: #056c70;
+      color: white;
+ display: inline-block;
+      padding: 15px 50px;
+      border-radius: 50px;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      margin: 0 10px;
+}
+div.text {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 20px;
+}
+div.choose {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 20px;
+}
+</style>
+    </HEAD>
+<BODY>
+     <header>
+        <img src="logo.jpeg" alt="DAWWIA">
+        <nav>
+            <ul>
+                <li><a href="index.html">الصفحه الرئسيه</a></li>
+                <li><a href="equivallent.html">الادويا</a></li>
+                <li><a href="order_med1.html">خدمه الطلبات</a></li>
+                <li><a href="prescription.html">رشتتي</a></li>
+
+            </ul>
+        </nav>
+    </header>
+     </div>
+     <div class = "text">
+        <h1>اختر نوع المستخدم:</h1>
+     </div>
+    <div class="choose">
+    <button onclick="window.location.href='order_med2.html'">مريض👤</button>
+    <button onclick="window.location.href='recive_orders.html'">طبيب👨‍⚕️</button>
+</div>
+</BODY>
+    </html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+    <HEAD>
+<style>
+  img {
+  width: 180px;
+  height: 100px;
+  margin-right: 20px;
+}    
+header  {
+  direction: ltr;
+  text-align: left;
+  margin: 0 0 10px 0;
+   background-color: #07444b;
+  color: white;
+}
+body {
+  background-color: #d5f9f4;
+  margin: 0;
+  padding: 15px;
+}            
+div.text {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+    text-align: center;
+    direction: rtl;
+  
+}
+
+input {
+  width: 20%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  background-color: #07444b;;
+  border: 1px solid gray;
+  padding: 10px;
+  height: 50px;
+  text-align: center;
+    direction: rtl;
+  text-align: right;
+}
+
+ nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+     font-size: 24px;
+      font-weight: bold;
+    }
+
+button {
+  background-color: #056c70;
+      color: white;
+ display: inline-block;
+      padding: 10px 30px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+      margin: 0 10px;
+       direction: rtl;
+}
+#out {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 15px;
+  text-align: right;
+}
+
+/* شكل الكارت نفسه */
+.box {
+  background: #ffffff;
+  border: 1.5px solid #cde5e5;
+  border-top: 5px solid #056c70;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(7, 68, 75, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(7, 68, 75, 0.13);
+}
+
+.box h4 {
+  color: #07444b;
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e6f2f2;
+}
+
+.box p {
+  color: #3f5b5e;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+/* كارت مميز لبدائل قرار الطبيب */
+.doc-box {
+  background: #f4fbfb;
+  border-color: #056c70;
+  border-top-color: #07444b;
+}
+
+.doc-box h4 {
+  color: #056c70;
+}
+
+</style>
+    </HEAD>
+<BODY>
+     <header>
+         <img src="logo.jpeg" alt="DAWWIA">
+        <nav>
+            <ul>
+              <li><a href="index.html">الصفحه الرئسيه</a></li>
+                <li><a href="equivallent.html">الادويا</a></li>
+                <li><a href="order_med1.html">خدمه الطلبات</a></li>
+                <li><a href="prescription.html">رشتتي</a></li>
+
+            </ul>
+        </nav>
+    </header>
+      <div class="text">
+        <h2>ابحث عن الدواء لمعرفة البدائل المتاحة</h2>    
+
+<input id="q" placeholder="ابحث باسم الدواء.مثال:كتافلام">
+
+<button id="searchBtn">بحث</button>
+<div id="out"></div>
+
+<script>
+var rows = [];
+fetch("dawaya_badeelak_merged_1_to_48-v3.csv").then(r => r.text()).then(t => {
+  var lines = t.split("\n");
+  for (var i = 1; i < lines.length; i++) if (lines[i].trim()) rows.push(lines[i].split(","));
+});
+
+searchBtn.onclick = function () {
+  out.innerHTML = "";
+  var k = q.value.trim().toLowerCase(), d = null;
+  if (!k) return;
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if ([r[2], r[3], r[4], r[5]].some(x => (x || "").toLowerCase().includes(k))) { d = r; break; }
+  }
+  if (!d) return (out.innerHTML = "<p>لا يوجد دواء مطابق</p>");
+
+  var st = (d[12] || "").replace(/"/g, "").trim().toLowerCase(), cls = "";
+  if (st === "limited") cls = "status-limited";
+  if (st === "medium") cls = "status-medium";
+  if (st === "valuable") cls = "status-available";
+
+  var badge = st ? '<p><span class="' + cls + '">' + d[12].replace(/"/g, "").trim() + '</span></p>' : "";
+  var info = '<p>' + (d[4]||"").replace(/"/g, "").trim() + ' | ' + (d[5]||"").replace(/"/g, "").trim() + '</p><p>' + (d[6]||"").replace(/"/g, "").trim() + ' | ' + (d[7]||"").replace(/"/g, "").trim() + '</p>' + badge + '<p>' + (d[11]||"").replace(/"/g, "").trim() + '</p>';
+  var en = (d[8] || "").replace(/"/g, "").split("/"), ar = (d[9] || "").replace(/"/g, "").split("،");
+
+  for (var i = 0; i < en.length; i++) if (en[i].trim()) out.innerHTML += '<div class="box"><h4>' + en[i].trim() + ' — ' + (ar[i]||"").trim() + '</h4>' + info + '</div>';
+  if ((d[10] || "").replace(/"/g, "").trim() && (d[10] || "").replace(/"/g, "").trim() !== "-") out.innerHTML += '<div class="box doc-box"><h4>بدائل بقرار الطبيب</h4><p>' + d[10].replace(/"/g, "").trim() + '</p></div>';
+};
+</script>
+      </div>
+</BODY>
+    </html>

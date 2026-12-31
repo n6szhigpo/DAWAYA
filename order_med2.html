@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+    <HEAD>
+<style>
+header {
+  direction: ltr;
+  text-align: left;
+  margin: 0 0 10px 0;
+   background-color: #07444b;
+  color: white;
+}
+body {
+  background-color: #d5f9f4;
+  margin: 0;
+  padding: 15px;
+}            
+div.fixed {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+    text-align: center;
+    direction: rtl;
+  text-align: right;
+}
+div.choose {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+    text-align: center;
+    direction: rtl;
+  text-align: right;
+}
+
+ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+ background-color: #07444b;
+  border: 1px solid gray;
+  padding: 10px;
+  height: 50px;
+  text-align: center;
+    direction: rtl;
+  text-align: right;
+}
+ nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+     font-size: 24px;
+      font-weight: bold;
+    }
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+button {
+  background-color: #056c70;
+      color: white;
+ display: inline-block;
+      padding: 15px 50px;
+      border-radius: 50px;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      margin: 0 10px;
+}
+img {
+  width: 180px;
+  height: 100px;
+  margin-right: 20px;
+}    
+</style>
+    </HEAD>
+<BODY>
+     <header>
+         <img src="logo.jpeg" alt="DAWWIA">
+        <nav>
+            <ul>
+                <li><a href="index.html">الصفحه الرئسيه</a></li>
+                <li><a href="equivallent.html">الادويا</a></li>
+                <li><a href="order_med1.html">خدمه الطلبات</a></li>
+                <li><a href="prescription.html">رشتتي</a></li>
+
+            </ul>
+        </nav>
+    </header>
+     </div>
+     <div class="choose">
+  <label for="roleSelect">اختر الدور:</label>
+  <select id="roleSelect" onchange="goToSelectedPage(this)">
+    <option value="" selected disabled>-- اختر المحافظه --</option>
+    <option>بني سويف</option>
+    <option >اسيوط</option>
+    <option >المنيا</option>
+    <option >سوهاج</option>
+    <option >قنا</option>
+    <option >الاقصر</option>
+    <option >الواحات</option>
+    <option >اسوان</option>
+    <option >الوادي الجديد</option>
+    <option >البحر الاحمر</option>
+    <option > شمال سيناء</option>
+   
+
+  </select>
+</div>
+
+
+<div class="fixed">
+  <label for="medicine">اكتب اسم الدواء</label>
+  <textarea id="medicine" name="medicine" rows="1" cols="20" placeholder="اكتب اسم الدواء. مثال: بنادول"></textarea>
+  <br>
+   <label for="name">اكتب اسمك</label>
+  <textarea id="name" name="name" rows="1" cols="20" placeholder="اكتب اسمك"></textarea>
+  <br>
+   <label for="phone">اكتب رقم الهاتف</label>
+  <textarea id="phone" name="phone" rows="1" cols="20" placeholder="اكتب رقم الهاتف"></textarea>
+  <br>
+  <button type="button" onclick="sendOrder()">ارسال طلب</button>
+</div>
+
+<script>
+  function sendOrder() {
+    // 1. قراءة القيم وقت الضغط على الزر
+    const governorate = document.getElementById("roleSelect").value;
+    const medicine = document.getElementById("medicine").value;
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+
+    // (اختياري) التأكد إن الحقول مش فاضية
+    if (!governorate || !medicine || !name || !phone) {
+      alert("من فضلك املأ جميع البيانات");
+      return;
+    }
+
+    // 2. حفظ البيانات في المتصفح
+    localStorage.setItem("order_governorate", governorate);
+    localStorage.setItem("order_medicine", medicine);
+    localStorage.setItem("order_name", name);
+    localStorage.setItem("order_phone", phone);
+
+let orders = JSON.parse(localStorage.getItem("all_orders")) || [];
+
+    // 2. نضيف الطلب الجديد كـ Object (بوكس بيانات)
+    orders.push({
+      governorate: governorate,
+      medicine: medicine,
+      phone: phone,
+      name: name,
+      time: new Date().toLocaleString("ar-EG")
+    });
+
+    // 3. نحفظ القائمة المحدّثة في localStorage
+    localStorage.setItem("all_orders", JSON.stringify(orders));
+
+    // 4. نفضي الحقول ونبلغ المستخدم إن الطلب اتبعت من غير ما ننقل الصفحة
+    document.getElementById("roleSelect").value = "";
+    document.getElementById("medicine").value = "";
+    document.getElementById("phone").value = "";
+     document.getElementById("name").value = "";
+    alert("تم إرسال طلبك بنجاح!");
+  
+  }
+</script>
+</BODY>
+    </html>
